@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly smoke check ensuring live BSB & Open .leaf Library endpoints remain healthy
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: "1.2.1"
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Typecheck and production build
+        run: bun run build
+
+      - name: Smoke-test interleaf WASM, CC0 BSB, and Open .leaf Library layers
+        run: |
+          bun -e '
+            import { loadInterleaf } from "interleaf";
+            import { fetchChapter, fetchLibraryLayer } from "./src/bible";
+
+            const leaf = await loadInterleaf();
+            const ch = await fetchChapter("BSB", "ROM", 8);
+            if (ch.verses.length !== 39) throw new Error("Expected 39 verses in Romans 8");
+
+            for (const layer of ["tsk", "matthew-henry", "john-calvin", "john-wesley"] as const) {
+              const raw = await fetchLibraryLayer(layer, "ROM");
+              if (!raw) throw new Error(`Missing layer ${layer}`);
+              const doc = leaf.parse(raw);
+              if (doc.diagnostics.some((d) => d.severity === "error")) {
+                throw new Error(`Diagnostics in ${layer}`);
+              }
+            }
+
+            let src = `title "CI"\nv11n eng\nby human:ci\n`;
+            src = leaf.format(leaf.applyMutation({ op: "applyGuiMark", source: src, ref: "ROM.8.1", style: "gold", actor: "human:ci" }));
+            src = leaf.format(leaf.applyMutation({ op: "insertIntoRefBlock", source: src, ref: "ROM.8.1", stmt: "note:\n    CI check" }));
+            const doc = leaf.parse(src);
+            if (doc.diagnostics.length !== 0 || doc.artifacts.length !== 2) {
+              throw new Error("Mutation round-trip failed");
+            }
+            console.log("All starter smoke checks passed.");
+          '
