@@ -1,0 +1,20 @@
+{
+  "name": "bible-app-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal, zero-API-key Bible study app starter powered by plain-text .leaf annotations (interleaf WASM), CC0 Berean Standard Bible text, and open commentaries.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "interleaf": "^0.4.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

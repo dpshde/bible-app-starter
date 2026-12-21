@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Bible App Starter (.leaf)",
+  "description": "Minimal, zero-API-key Bible study app starter using CC0 Berean Standard Bible text, Interleaf (.leaf) WASM for highlights/notes/85-book ref parsing, and open commentaries.",
+  "branch": "main",
+  "excludeFolders": [
+    "dist",
+    "node_modules"
+  ],
+  "rules": [
+    "Keep annotations in plain-text .leaf format via interleaf WASM (applyMutation, parse, format) instead of inventing a custom JSON schema.",
+    "Use leaf.parseRef() and leaf.booksCatalog() for canonical 85-book Paratext v11n: eng validation rather than hand-rolled regexes.",
+    "Mount additional commentaries, Church Fathers, creeds, or 341k TSK cross-references directly from https://interleaf.bible/library/catalog.json or github.com/dpshde/interleaf-library."
+  ]
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bible App Starter — Powered by .leaf</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="wordmark">Bible App Starter</span>
+      </div>
+      <form id="nav-form" class="nav-controls">
+        <button type="button" id="prev-ch" class="icon-btn" aria-label="Previous chapter" title="Previous chapter">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+        </button>
+        <input id="ref-input" type="text" value="Romans 8" aria-label="Passage reference" placeholder="Rom 8, Ps 23, John 1…" />
+        <button type="button" id="next-ch" class="icon-btn" aria-label="Next chapter" title="Next chapter">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+        </button>
+        <select id="tr-select" aria-label="Bible translation">
+          <option value="BSB">BSB</option>
+          <option value="eng_kjv">KJV</option>
+          <option value="eng_webp">WEB</option>
+        </select>
+        <select id="layer-select" aria-label="Open .leaf commentary layer">
+          <option value="none">My Notes</option>
+          <option value="tsk">TSK Cross-Refs</option>
+          <option value="matthew-henry">Matthew Henry</option>
+          <option value="john-calvin">John Calvin</option>
+          <option value="john-wesley">John Wesley</option>
+          <option value="catena">Aquinas: Catena Aurea</option>
+        </select>
+      </form>
+      <div class="file-actions">
+        <label class="action-btn" title="Import a local .leaf file">
+          Import
+          <input id="import-file" type="file" accept=".leaf,.txt" hidden />
+        </label>
+        <button type="button" id="export-btn" class="action-btn primary" title="Download study.leaf">Export .leaf</button>
+      </div>
+    </header>
+
+    <main class="spread">
+      <section class="reader-pane" aria-label="Scripture reader">
+        <div class="chapter-head">
+          <h1 id="chapter-title">Romans 8</h1>
+          <span id="status-note" class="muted"></span>
+        </div>
+        <div id="verses" class="verses"></div>
+      </section>
+
+      <aside class="study-pane" aria-label="Study margin and raw .leaf">
+        <div id="composer" class="composer" hidden>
+          <div class="composer-row">
+            <strong id="composer-ref"></strong>
+            <div class="swatch-row">
+              <button type="button" data-style="gold" class="swatch gold" aria-label="Highlight gold" title="Highlight gold"></button>
+              <button type="button" data-style="blue" class="swatch blue" aria-label="Highlight blue" title="Highlight blue"></button>
+              <button type="button" data-style="green" class="swatch green" aria-label="Highlight green" title="Highlight green"></button>
+            </div>
+          </div>
+          <form id="note-form" class="note-form">
+            <input id="note-input" type="text" placeholder="Add a margin note…" aria-label="Margin note text" />
+            <button type="submit" class="action-btn primary">Save</button>
+          </form>
+        </div>
+
+        <div id="margin-panel" class="margin-panel"></div>
+
+        <div class="raw-pane">
+          <textarea id="raw-leaf" spellcheck="false" aria-label="Raw .leaf source"></textarea>
+          <div id="raw-status" class="raw-status"></div>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
